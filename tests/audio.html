@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Brickmates Web Audio test</title>
+<pre id="result">Rendering music and effects…</pre>
+<script type="module">
+  import { checkAudio } from './audio.js';
+  const result = document.querySelector('#result');
+  try {
+    const summary = await checkAudio();
+    result.textContent = 'PASS\n' + JSON.stringify(summary, null, 2);
+  } catch (error) {
+    result.textContent = 'FAIL\n' + error + '\n' + error.stack;
+    throw error;
+  }
+</script>

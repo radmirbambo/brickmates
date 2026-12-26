@@ -1,0 +1,28 @@
+{
+  "name": "brickmates",
+  "version": "1.0.0",
+  "description": "A tiny co-op island adventure in your browser. For two players, in English and Russian.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "build": "node tools/build.mjs",
+    "offline": "node tools/offline.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:components": "node tests/components.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://radmirbambo.github.io/brickmates/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/radmirbambo/brickmates.git"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.1"
+  },
+  "license": "MIT"
+}

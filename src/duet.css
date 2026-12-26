@@ -1,0 +1,363 @@
+/* The same five colours identify the keyboard and the four notes above it. */
+.duet [data-tone='0'] {
+  --tone: #ff8c79;
+  --lip: #d14445;
+  --glint: #ffc29b;
+  --length: 100%;
+}
+.duet [data-tone='1'] {
+  --tone: #ffcb43;
+  --lip: #e37a26;
+  --glint: #fff590;
+  --length: 93%;
+}
+.duet [data-tone='2'] {
+  --tone: #7de5af;
+  --lip: #239575;
+  --glint: #cdffd9;
+  --length: 86%;
+}
+.duet [data-tone='3'] {
+  --tone: #75d9ff;
+  --lip: #3388cd;
+  --glint: #d0fbff;
+  --length: 79%;
+}
+.duet [data-tone='4'] {
+  --tone: #c9abff;
+  --lip: #8052bd;
+  --glint: #edd8ff;
+  --length: 72%;
+}
+dialog.duet {
+  width: min(564px, calc(100vw - 24px));
+}
+.duet .paper {
+  padding-inline: clamp(15px, 4vw, 42px);
+}
+.duet .close {
+  --edge: 4px;
+  width: 42px;
+  min-height: 42px;
+}
+.duet .duet-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 17px;
+  font: 700 21px/1.15 var(--pixel);
+}
+.duet .duet-turn bdi {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80%;
+}
+.duet .duet-verb {
+  flex: none;
+}
+.duet .duet-verb:empty {
+  display: none;
+}
+.duet .duet-line {
+  font: 650 clamp(15px, 2vh, 18px) / 1.24 var(--font);
+  margin: 7px auto 0;
+  outline: 0;
+}
+.duet .duet-line.missed {
+  color: #a63138;
+}
+.duet .duet-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 12px auto;
+}
+.duet .duet-track canvas {
+  height: clamp(65px, 10vh, 94px);
+  width: auto;
+}
+.duet .duet-score {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 1.6vw, 12px);
+  width: min(72%, 272px);
+}
+.duet .duet-score > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1/1;
+  font: 700 clamp(24px, 3.6vh, 32px) / 1 var(--pixel);
+  position: relative;
+  isolation: isolate;
+  color: #775235;
+  background: #f3e1b3;
+  box-shadow: inset 0 4px #d6b173;
+  clip-path: var(--cut);
+}
+.duet .duet-score .i {
+  width: 45%;
+  height: 45%;
+}
+.duet .duet-score [data-tone] {
+  background: var(--tone);
+  color: var(--ink);
+  box-shadow:
+    inset 0 4px var(--glint),
+    inset 0 -5px var(--lip);
+}
+.duet .duet-score .current {
+  color: var(--ink);
+  background: currentColor;
+  box-shadow: none;
+}
+.duet .duet-score .current::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  background: var(--tone, #ffeabc);
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
+}
+.duet .duet-score .missed {
+  color: #a63138;
+  --tone: #ffd2c2;
+}
+.duet .duet-keys {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1.5vw, 10px);
+  align-items: center;
+  height: clamp(137px, 19vh, 176px);
+  max-width: 448px;
+  margin: auto;
+}
+.duet .duet-keys::before,
+.duet .duet-keys::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 11%;
+  border: 3px solid var(--ink);
+  background: #eda462;
+  box-shadow: inset 0 -4px #ab5133;
+  z-index: -1;
+}
+.duet .duet-keys::before {
+  top: 24%;
+}
+.duet .duet-keys::after {
+  bottom: 24%;
+}
+.duet .duet-key {
+  --face: var(--tone);
+  --side: var(--lip);
+  --shine: var(--glint);
+  --edge: 4px;
+  --depth: 8px;
+  min-width: 0;
+  height: var(--length);
+  padding: 0 0 6px;
+  font: 700 clamp(27px, 4vh, 36px) / 1 var(--pixel);
+}
+.duet .duet-key span::before,
+.duet .duet-key span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 31%;
+  height: 10%;
+  max-height: 15px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow:
+    inset 0 3px var(--glint),
+    0 4px var(--lip);
+}
+.duet .duet-key span::before {
+  top: 13%;
+}
+.duet .duet-key span::after {
+  bottom: 20%;
+}
+.duet .duet-key:disabled {
+  filter: none;
+  opacity: 1;
+}
+.duet .duet-key:focus-visible {
+  background: #12519e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  --edge: 5px;
+}
+.duet .duet-key.suggested {
+  --face: #fff;
+  --edge: 5px;
+  background: #12519e;
+}
+.duet .duet-keys .duet-key.struck {
+  --depth: 3px;
+  transform: translateY(4px);
+  filter: brightness(1.24);
+  transition-duration: 55ms;
+}
+.duet .duet-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: clamp(17px, 3vh, 26px) auto 0;
+}
+.duet .duet-controls .slab {
+  min-height: 54px;
+  font-size: 20px;
+  padding: 10px 18px 15px;
+  gap: 7px;
+}
+.duet .duet-controls .primary {
+  --depth: 5px;
+}
+.duet .duet-controls .slab:disabled {
+  opacity: 1;
+  filter: none;
+  color: #725438;
+  background: #a07b53;
+  --face: #f2e4c6;
+  --side: #d4b995;
+  --shine: #fff5db;
+}
+@media (max-width: 520px) {
+  .duet .paper h2 {
+    font-size: clamp(20px, 6.25vw, 29px);
+  }
+  .duet .duet-turn {
+    font-size: 19px;
+  }
+  .duet .duet-line {
+    min-height: 2.48em;
+    display: grid;
+    place-items: center;
+    text-wrap: balance;
+  }
+  .duet .duet-track {
+    margin: 3px auto 14px;
+  }
+  .duet .duet-controls {
+    gap: 7px;
+  }
+  .duet .duet-controls .slab {
+    font-size: clamp(15px, 4.65vw, 18px);
+    padding-inline: 11px;
+    gap: 5px;
+  }
+  .duet .duet-key {
+    --depth: 6px;
+  }
+}
+@media (max-height: 545px) {
+  .duet .paper {
+    padding-block: 12px 15px;
+  }
+  .duet .paper h2 {
+    font-size: 24px;
+  }
+  .duet .duet-turn {
+    margin-top: 7px;
+    font-size: 17px;
+  }
+  .duet .duet-line {
+    min-height: 0;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .duet .duet-track {
+    margin: 3px auto 6px;
+  }
+  .duet .duet-track canvas {
+    height: 52px;
+  }
+  .duet .duet-score {
+    width: 200px;
+  }
+  .duet .duet-keys {
+    height: clamp(88px, 27vh, 118px);
+    max-width: 352px;
+  }
+  .duet .duet-key {
+    font-size: 22px;
+    --depth: 5px;
+  }
+  .duet .duet-controls {
+    margin-top: 10px;
+  }
+  .duet .duet-controls .slab {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 17px;
+    padding: 8px 14px 12px;
+  }
+}
+@media (max-height: 545px) and (max-width: 370px) {
+  .duet .paper h2 {
+    font-size: 20px;
+  }
+  .duet .duet-controls .slab {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 355px) {
+  .duet .paper {
+    padding-block: 10px 12px;
+  }
+  .duet .duet-turn {
+    margin-top: 4px;
+  }
+  .duet .duet-turn .pnum {
+    height: 20px;
+    min-width: 20px;
+    font-size: 13px;
+  }
+  .duet .duet-line {
+    margin-top: 2px;
+  }
+  .duet .duet-track {
+    margin: 0 auto 3px;
+  }
+  .duet .duet-track canvas {
+    height: 44px;
+  }
+  .duet .duet-score {
+    width: 174px;
+  }
+  .duet .duet-keys {
+    height: 80px;
+  }
+  .duet .duet-controls {
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duet .duet-keys .duet-key.struck {
+    transform: none;
+  }
+}

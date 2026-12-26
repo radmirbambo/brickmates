@@ -1,0 +1,13 @@
+node_modules/
+dist/
+review/
+.impeccable/
+*.log
+.DS_Store
+GOAL.md
+STATUS.md
+PRODUCT.md
+.env
+.env.*
+/assets/shore.png
+/assets/shore-phone.png

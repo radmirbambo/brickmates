@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#63c7f7">
+  <meta name="description" content="Two keys, one island, a house to build together. A free pixel-art co-op adventure in English and Russian.">
+  <meta property="og:title" content="Brickmates">
+  <meta property="og:description" content="Catch fireflies, play a duet and build a little home together. A co-op browser game for two.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://radmirbambo.github.io/brickmates/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://radmirbambo.github.io/brickmates/">
+  <meta property="og:image:alt" content="Two toy adventurers on a sunny island in Brickmates">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <title>Brickmates</title>
+  <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="src/play.css">
+  <link rel="stylesheet" href="src/duet.css">
+  <link rel="stylesheet" href="src/roof.css">
+  <link rel="stylesheet" href="src/mosaic.css">
+</head>
+<body>
+  <main id="game">
+    <picture id="shore"><source media="(max-aspect-ratio: 4/5)" srcset="assets/shore-phone.webp"><img src="assets/shore.webp" alt="" fetchpriority="high"></picture>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="screen"><div id="loading" role="status"><img src="assets/heart.svg" width="44" height="40" alt="">Brickmates</div></div>
+    <div id="tools"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="popup" aria-labelledby="popup-title"></dialog>
+  </main>
+  <noscript>Enable JavaScript to play. Для игры нужен JavaScript.</noscript>
+  <script>
+    function offlineMessage() {
+      const el = document.getElementById('loading')
+      if (!el) return
+      const ru = navigator.language.startsWith('ru')
+      el.textContent = location.protocol === 'file:'
+        ? (ru ? 'Для игры запустите npm start или откройте GitHub Pages.' : 'Run npm start or open the game on GitHub Pages.')
+        : (ru ? 'Игра не загрузилась. Нажмите, чтобы повторить.' : 'Couldn’t load the game. Tap to retry.')
+      el.role='button'
+      el.tabIndex=0
+      el.onclick=()=>location.reload()
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')location.reload()}
+    }
+    setTimeout(offlineMessage, 15000)
+  </script>
+  <script onerror="offlineMessage()" type="module" src="src/main.js"></script>
+</body>
+</html>

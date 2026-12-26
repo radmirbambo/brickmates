@@ -1,0 +1,342 @@
+/* Roof workshop. The three houses and their brick tray use the game's paper and slab controls. */
+dialog.panel.roof {
+  width: min(680px, calc(100vw - 24px));
+}
+.roof .paper {
+  padding: clamp(22px, 3.2vh, 32px) clamp(14px, 3vw, 38px);
+}
+.roof .paper h2 {
+  font-size: clamp(25px, 4.2vh, 38px);
+}
+.roof .roof-houses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(6px, 1.6vw, 24px);
+  margin: clamp(22px, 4vh, 38px) auto 3px;
+}
+.roof .roof-house {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+}
+.roof .roof-house canvas {
+  width: 100%;
+  max-width: 184px;
+  transition: transform 0.18s var(--ease);
+}
+.roof .roof-wait {
+  overflow-wrap: anywhere;
+}
+.roof .roof-wait:focus,
+.roof .roof-turn:focus {
+  outline: none;
+}
+.roof .roof-house:disabled {
+  filter: none;
+  opacity: 1;
+}
+.roof .roof-house:disabled .slab {
+  pointer-events: none;
+  opacity: 0.75;
+}
+.roof .roof-house .slab {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 4px;
+  --face: #ff9684;
+  --shine: #ffc997;
+  --side: #d74b4c;
+}
+.roof .roof-house:nth-child(2) .slab {
+  --face: #a6ecff;
+  --shine: #e6ffff;
+  --side: #3b9cdb;
+}
+.roof .roof-house:nth-child(3) .slab {
+  --face: #ffce43;
+  --shine: #fff594;
+  --side: #e47728;
+}
+.roof .roof-house:active canvas {
+  transform: translateY(2px);
+  transition-duration: 65ms;
+}
+.roof .roof-house:focus-visible,
+.roof .roof-part:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.roof .roof-nav .roof-house:focus-visible,
+.roof .roof-nav .roof-part:focus-visible {
+  outline: 3px solid #135690;
+  outline-offset: 1px;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.roof .roof-back {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  min-height: 40px;
+  width: 40px;
+  font-size: 16px;
+  --edge: 3px;
+  --depth: 4px;
+}
+.roof .roof-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: clamp(16px, 2.1vh, 19px);
+  font-weight: 700;
+  margin: 14px auto;
+  min-width: 0;
+  min-height: 26px;
+}
+.roof .roof-turn span:nth-child(2) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roof .roof-count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+  color: #744328;
+}
+.roof .roof-board {
+  position: relative;
+  width: min(100%, 55vh, 444px);
+  aspect-ratio: 120/88;
+  margin: auto;
+  touch-action: manipulation;
+}
+.roof .roof-board canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.roof .roof-board .roof-snap {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.roof .roof-slot,
+.roof .roof-slot:focus-visible {
+  display: block;
+  position: absolute;
+  outline: none;
+  box-shadow: none;
+}
+.roof .roof-slot span {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.roof .roof-message {
+  display: grid;
+  place-content: center;
+  margin: 12px auto 6px;
+  min-height: 2.56em;
+  line-height: 1.28;
+  text-wrap: balance;
+  font-size: clamp(15px, 2vh, 17px);
+}
+.roof .roof-tray {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: auto;
+  max-width: 590px;
+}
+.roof .roof-part {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  aspect-ratio: 1.28;
+  width: 100%;
+  touch-action: none;
+  border: 3px solid transparent;
+  border-radius: 8px;
+}
+.roof .roof-part canvas {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  transition: transform 0.14s var(--ease);
+}
+.roof .roof-part[aria-pressed='true'] {
+  background: #ffdfa4;
+  border-color: #8d4429;
+}
+.roof .roof-part[aria-pressed='true'] canvas {
+  transform: translateY(-3px);
+}
+.roof .roof-part:active canvas {
+  transform: translateY(1px) scale(0.97);
+}
+.roof .roof-part.roof-held canvas {
+  opacity: 0.38;
+}
+.roof .roof-part .i {
+  display: none;
+}
+.roof .roof-part:disabled {
+  opacity: 0.66;
+  filter: saturate(0.65);
+}
+.roof .roof-part.roof-placed {
+  filter: none;
+  opacity: 1;
+}
+.roof .roof-part.roof-placed canvas {
+  filter: grayscale(0.7);
+  opacity: 0.16;
+}
+.roof .roof-part.roof-placed .i {
+  display: block;
+  position: absolute;
+  color: #236147;
+  font-size: 21px;
+}
+.roof .roof-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(82px, 14vw, 125px);
+  pointer-events: none;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 3px #30233c50);
+}
+.roof .roof-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: clamp(12px, 2.4vh, 24px) auto 2px;
+}
+.roof .roof-actions .slab {
+  font-size: 18px;
+  min-height: 48px;
+  padding: 9px 18px 14px;
+}
+.roof .roof-actions [data-act='hint'] {
+  --face: #fff8d5;
+  --side: #dda05f;
+}
+.roof .roof-actions [data-act='hint'] .i {
+  color: #a94a23;
+}
+@media (hover: hover) and (pointer: fine) {
+  .roof .roof-house:enabled:hover canvas {
+    transform: translateY(-4px);
+  }
+  .roof .roof-part:enabled {
+    cursor: grab;
+  }
+  .roof .roof-part:enabled:active {
+    cursor: grabbing;
+  }
+  .roof .roof-part:enabled:hover canvas {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 560px) {
+  .roof .paper h2 {
+    font-size: clamp(19px, 6.2vw, 30px);
+  }
+  .roof .roof-house .slab {
+    min-height: 44px;
+    padding: 8px 1px 12px;
+    font: 750 clamp(12px, 3.55vw, 17px) / 1.15 var(--font);
+    --edge: 3px;
+    --depth: 4px;
+  }
+  .roof .roof-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 340px;
+    gap: 6px 10px;
+  }
+  .roof .roof-part {
+    aspect-ratio: 1.45;
+  }
+  .roof .roof-part canvas {
+    max-width: 88px;
+  }
+  .roof .roof-turn {
+    font-size: 16px;
+  }
+  .roof .roof-actions {
+    gap: 9px;
+  }
+  .roof .roof-actions .slab {
+    font-size: 16px;
+    padding-inline: 12px;
+  }
+}
+@media (max-height: 655px) {
+  .roof .paper {
+    padding-block: 16px;
+  }
+  .roof .paper h2 {
+    font-size: min(6.1vw, 23px);
+  }
+  .roof .roof-turn {
+    margin: 12px auto 8px;
+  }
+  .roof .roof-message {
+    margin: 5px auto;
+  }
+  .roof .roof-actions {
+    margin-top: 8px;
+  }
+}
+@media (max-height: 485px) and (min-width: 590px) {
+  .roof .roof-work {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .roof .paper {
+    padding-inline: 12px;
+  }
+  .roof .roof-turn {
+    grid-column: 1;
+  }
+  .roof .roof-board {
+    grid-column: 1;
+    grid-row: 2/5;
+    width: min(100%, 56vh);
+  }
+  .roof .roof-tray {
+    grid-column: 2;
+    grid-row: 2/4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .roof .roof-message {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+  }
+  .roof .roof-actions {
+    grid-column: 2;
+    grid-row: 4;
+    gap: 6px;
+  }
+  .roof .roof-actions .slab {
+    font-size: 15px;
+    padding-inline: 10px;
+    min-height: 44px;
+  }
+  .roof .roof-house canvas {
+    max-width: 39vh;
+  }
+}
